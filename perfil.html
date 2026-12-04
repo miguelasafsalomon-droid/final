@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi perfil | Otolingo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f8f3;
+      color: #354238;
+      font-family: Arial, sans-serif;
+      padding: 25px;
+    }
+
+    .wrap {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      color: #48a800;
+    }
+
+    a,
+    button {
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #58cc02;
+      color: #fff;
+      padding: 12px 17px;
+      border-radius: 11px;
+      font-weight: bold;
+      border: 0;
+      box-shadow: 0 4px #46a302;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #d9f5c9, #f5fbdc);
+      border-radius: 22px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .avatar {
+      font-size: 65px;
+    }
+
+    .hero h1 {
+      margin: 5px;
+      color: #347c16;
+    }
+
+    .hero p {
+      margin: 6px;
+      color: #62715d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .dato {
+      background: #fff;
+      border: 2px solid #e7eee3;
+      border-radius: 15px;
+      padding: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .dato small {
+      display: block;
+      color: #71806d;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .dato strong {
+      font-size: 17px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 130px;
+      background: #fff;
+      padding: 17px;
+      border-radius: 15px;
+      text-align: center;
+      border: 2px solid #e7eee3;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      color: #48a800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .logout {
+      background: #fff1f1;
+      color: #b72d2d;
+      border: 2px solid #f3d6d6;
+      box-shadow: none;
+    }
+
+    #estado {
+      text-align: center;
+      padding: 25px;
+      color: #667;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 15px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="nav">
+      <div class="brand">🦉 OTOLINGO</div>
+      <a class="btn" href="unidad_animales.html">← Volver a aprender</a>
+    </div>
+
+    <section class="hero">
+      <div class="avatar">🦉</div>
+      <h1 id="nombreHero">Mi perfil</h1>
+      <p>Tu aventura de aprendizaje Hñähñu</p>
+    </section>
+
+    <div id="estado">Cargando tu información...</div>
+
+    <section id="datos" hidden>
+      <div class="grid">
+        <div class="dato">
+          <small>📅 FECHA DE REGISTRO</small>
+          <strong id="registro"></strong>
+        </div>
+        <div class="dato">
+          <small>🎂 FECHA DE NACIMIENTO</small>
+          <strong id="nacimiento"></strong>
+        </div>
+        <div class="dato">
+          <small>👤 NOMBRE</small>
+          <strong id="nombre"></strong>
+        </div>
+        <div class="dato">
+          <small>✉️ CORREO ELECTRÓNICO</small>
+          <strong id="email"></strong>
+        </div>
+        <div class="dato">
+          <small>🌎 PAÍS</small>
+          <strong id="pais"></strong>
+        </div>
+        <div class="dato">
+          <small>📚 NIVEL</small>
+          <strong id="nivel"></strong>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">🎯 Progreso<b id="porcentaje">0%</b></div>
+        <div class="stat">⭐ Experiencia<b id="xp">0 XP</b></div>
+        <div class="stat">🔥 Racha<b id="racha">0</b></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a class="btn" href="index.html">🏠 Inicio</a>
+      <a class="btn logout" href="salir.php"
+        onclick="return confirm('¿Seguro que quieres cerrar sesión?')">Cerrar sesión</a>
+    </div>
+  </main>
+
+  <script>
+    const fmt = v => {
+      if (!v) return '—';
+      const d = new Date(v + 'T00:00:00');
+      return isNaN(d)
+        ? v
+        : d.toLocaleDateString('es-MX', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+          });
+    };
+
+    fetch('obtener_datos.php')
+      .then(r => r.json())
+      .then(d => {
+        const estado = document.getElementById('estado');
+
+        if (!d.success) {
+          estado.textContent = d.mensaje || 'No se pudo cargar el perfil.';
+          if (d.mensaje === 'No hay sesión iniciada') {
+            setTimeout(() => location.href = 'login.html', 1200);
+          }
+          return;
+        }
+
+        const x = d.datos;
+        document.getElementById('datos').hidden = false;
+        estado.hidden = true;
+
+        const niveles = ['', 'Principiante', 'Básico', 'Intermedio', 'Avanzado', 'Experto'];
+
+        const valores = {
+          nombreHero: x.nombre,
+          nombre: x.nombre,
+          email: x.email,
+          pais: x.pais,
+          nivel: x.nivel + ' · ' + (niveles[Number(x.nivel)] || ''),
+          registro: fmt(x.fecha_registro_usuario),
+          nacimiento: fmt(x.fecha_nac),
+          porcentaje: (x.porcentaje || 0) + '%',
+          xp: (x.experiencia || 0) + ' XP',
+          racha: x.racha || 0
+        };
+
+        for (const [id, val] of Object.entries(valores)) {
+          document.getElementById(id).textContent = val;
+        }
+      })
+      .catch(() => {
+        document.getElementById('estado').textContent =
+          'No se pudo conectar con el servidor.';
+      });
+  </script>
+</body>
+
+</html>

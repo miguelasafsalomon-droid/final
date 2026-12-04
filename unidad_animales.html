@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unidad: Animales | Otolingo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f7faf5;
+      color: #344238;
+      font-family: Arial, sans-serif;
+    }
+
+    .top {
+      height: 82px;
+      background: #fff;
+      border-bottom: 1px solid #e7eee3;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 max(20px, calc((100% - 1000px) / 2));
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand {
+      font-weight: 900;
+      color: #48a800;
+      white-space: nowrap;
+    }
+
+    .track {
+      height: 13px;
+      background: #e8eee5;
+      border-radius: 20px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      background: #58cc02;
+      border-radius: 20px;
+      transition: width .3s;
+    }
+
+    .hud {
+      display: flex;
+      gap: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .heart {
+      color: #f04d62;
+    }
+
+    .xp {
+      color: #d99b00;
+    }
+
+    .wrap {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .meta {
+      color: #72906a;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .question {
+      font-size: 30px;
+      margin: 10px 0 25px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 2px solid #e2e9df;
+      border-bottom: 5px solid #d9e2d5;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .card:hover {
+      border-color: #a8d98a;
+      transform: translateY(-2px);
+    }
+
+    .card.selected {
+      border-color: #58cc02;
+      background: #f3ffed;
+      box-shadow: 0 0 0 2px #58cc0022;
+    }
+
+    .card img {
+      width: 100%;
+      height: 145px;
+      object-fit: contain;
+    }
+
+    .card span {
+      font-size: 26px;
+      font-weight: bold;
+      color: #4b5a49;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 25px;
+      border-radius: 13px;
+      border: 0;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .check {
+      background: #58cc02;
+      color: white;
+      box-shadow: 0 4px #46a302;
+      flex: 1;
+    }
+
+    .skip {
+      background: #fff;
+      color: #687468;
+      border: 2px solid #e1e8df;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      min-height: 55px;
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .good {
+      display: block;
+      background: #e7f8e8;
+      color: #287b2a;
+    }
+
+    .bad {
+      display: block;
+      background: #fff0f0;
+      color: #b52b37;
+    }
+
+    .finish {
+      display: none;
+      text-align: center;
+      background: white;
+      border: 2px solid #e4eddf;
+      border-radius: 22px;
+      padding: 35px;
+    }
+
+    .finish h2 {
+      color: #48a800;
+    }
+
+    .finish .btn {
+      margin: 7px;
+    }
+
+    .foot {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .foot a {
+      color: #589a36;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 620px) {
+      .top {
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .hud {
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      .question {
+        font-size: 24px;
+      }
+
+      .cards {
+        gap: 9px;
+      }
+
+      .card {
+        min-height: 145px;
+        padding: 8px;
+      }
+
+      .card img {
+        height: 110px;
+      }
+
+      .card span {
+        font-size: 19px;
+      }
+
+      .wrap {
+        margin: 25px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <a class="brand" href="index.html" style="text-decoration:none">🦉 OTOLINGO</a>
+    <div class="track">
+      <div class="fill" id="progress"></div>
+    </div>
+    <div class="hud">
+      <span class="heart" id="hearts">❤️❤️❤️❤️❤️</span>
+      <span class="xp">⭐ <b id="xp">0</b></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="lesson">
+      <div class="meta" id="step">UNIDAD 1 · ANIMALES · PREGUNTA 1 DE 5</div>
+      <h1 class="question" id="question">¿Cuál de estos es Mixtu?</h1>
+      <div class="cards" id="cards"></div>
+      <div class="actions">
+        <button class="btn skip" id="skip">SALTAR</button>
+        <button class="btn check" id="check">COMPROBAR</button>
+      </div>
+      <div class="feedback" id="feedback" role="status"></div>
+    </div>
+
+    <section class="finish" id="finish">
+      <div style="font-size:60px">🎉🦉</div>
+      <h2 id="finishTitle">¡Lección terminada!</h2>
+      <p id="finishText"></p>
+      <button class="btn check" onclick="location.href='vocales.html'">Continuar a vocales</button>
+      <button class="btn skip" onclick="location.href='index.html'">Continuar al inicio</button>
+    </section>
+
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: '¿Cuál de estos es Mixtu?',
+        a: 'Gato',
+        opts: [['Gato', 'img/gato.png'], ['Pato', 'img/pato.jpg'], ['Burro', 'img/burro.jpg']]
+      },
+      {
+        q: '¿Cuál de estos es Badu?',
+        a: 'Pato',
+        opts: [['Pato', 'img/pato.jpg'], ['Perro', 'img/perro.jpg'], ['Gato', 'img/gato.png']]
+      },
+      {
+        q: '¿Cuál de estos es Juiji?',
+        a: 'Burro',
+        opts: [['Burro', 'img/burro.jpg'], ['Gato', 'img/gato.png'], ['Pato', 'img/pato.jpg']]
+      },
+      {
+        q: 'Completa: El ___ toma leche',
+        a: 'Mixtu',
+        opts: [['Badu', null], ['Juiji', null], ['Mixtu', null]]
+      },
+      {
+        q: 'Completa: El ___ pone huevos',
+        a: 'Badu',
+        opts: [['Badu', null], ['Juiji', null], ['Mixtu', null]]
+      }
+    ];
+
+    let index = 0;
+    let selected = '';
+    let hearts = 5;
+    let earned = 0;
+    let answered = false;
+
+    const $ = id => document.getElementById(id);
+
+    function render() {
+      answered = false;
+      selected = '';
+
+      $('feedback').className = 'feedback';
+      $('feedback').textContent = '';
+      $('step').textContent = `UNIDAD 1 · ANIMALES · PREGUNTA ${index + 1} DE ${questions.length}`;
+      $('question').textContent = questions[index].q;
+      $('progress').style.width = (index / questions.length * 100) + '%';
+      $('hearts').textContent = '❤️'.repeat(hearts) + '🖤'.repeat(5 - hearts);
+      $('xp').textContent = earned;
+
+      $('cards').innerHTML = '';
+      questions[index].opts.forEach(([label, img]) => {
+        const b = document.createElement('button');
+        b.className = 'card';
+        b.type = 'button';
+        b.setAttribute('aria-label', label);
+
+        if (img) {
+          const im = document.createElement('img');
+          im.src = img;
+          im.alt = label;
+          b.append(im);
+        } else {
+          const sp = document.createElement('span');
+          sp.textContent = label;
+          b.append(sp);
+        }
+
+        b.onclick = () => {
+          if (answered) return;
+          selected = label;
+          document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+          b.classList.add('selected');
+        };
+
+        $('cards').append(b);
+      });
+    }
+
+    function next() {
+      index++;
+      if (index >= questions.length) finish();
+      else render();
+    }
+
+    function skip() {
+      if (answered) return;
+      answered = true;
+
+      const f = $('feedback');
+      f.textContent = 'Pregunta saltada. Continuemos.';
+      f.className = 'feedback';
+
+      setTimeout(next, 350);
+    }
+
+    $('skip').onclick = skip;
+
+    $('check').onclick = () => {
+      if (answered) return;
+
+      if (!selected) {
+        alert('Selecciona una respuesta primero.');
+        return;
+      }
+
+      answered = true;
+      const f = $('feedback');
+
+      if (selected === questions[index].a) {
+        earned += 10;
+        f.textContent = '¡Muy bien! +10 XP ⭐';
+        f.className = 'feedback good';
+      } else {
+        hearts = Math.max(0, hearts - 1);
+        f.textContent = 'Respuesta incorrecta. La respuesta era ' + questions[index].a + '.';
+        f.className = 'feedback bad';
+      }
+
+      $('hearts').textContent = '❤️'.repeat(hearts) + '🖤'.repeat(5 - hearts);
+      $('xp').textContent = earned;
+
+      setTimeout(next, 1000);
+    };
+
+    async function finish() {
+      $('lesson').style.display = 'none';
+      $('finish').style.display = 'block';
+      $('progress').style.width = '100%';
+      $('finishText').textContent =
+        `Ganaste ${earned} XP y terminaste ${questions.length} ejercicios. ${hearts} corazones restantes.`;
+
+      if (earned > 0) {
+        try {
+          const r = await fetch('actualizar_progreso.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              experienciaGanada: earned,
+              porcentajeGanado: 20
+            })
+          });
+          const d = await r.json();
+
+          if (!d.success) {
+            $('finishText').textContent +=
+              ' No se pudo guardar el progreso: ' + (d.mensaje || 'revisa tu sesión.');
+          }
+        } catch (e) {
+          $('finishText').textContent += ' No se pudo conectar para guardar tu progreso.';
+        }
+      }
+    }
+
+    render();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crear cuenta | Otolingo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e4f8e7, #f8ffe9);
+    }
+
+    .formulario {
+      width: min(100%, 520px);
+      background: #fff;
+      padding: 32px;
+      border: 2px solid #e6f2e4;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px #174b2418;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 52px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #46a302;
+      margin: 8px 0;
+    }
+
+    .sub {
+      text-align: center;
+      color: #68736a;
+      margin: 0 0 20px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      color: #3d4a3e;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #e1e8df;
+      border-radius: 11px;
+      background: #fafcf9;
+      font-size: 15px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #58cc02;
+    }
+
+    .password {
+      position: relative;
+    }
+
+    .password input {
+      padding-right: 90px;
+    }
+
+    .ver {
+      position: absolute;
+      right: 8px;
+      top: 7px;
+      border: 0;
+      background: none;
+      color: #398b00;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .registrar,
+    .regresar {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .registrar {
+      margin-top: 22px;
+      background: #58cc02;
+      color: white;
+      box-shadow: 0 4px #46a302;
+    }
+
+    .regresar {
+      margin-top: 12px;
+      background: #f3f5f2;
+      color: #4b554b;
+      border: 2px solid #e2e7e0;
+    }
+
+    #mensaje {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #mensaje.error {
+      display: block;
+      background: #ffeded;
+      color: #a21b1b;
+    }
+
+    #mensaje.exito {
+      display: block;
+      background: #e8f8e9;
+      color: #287d24;
+    }
+
+    .small {
+      text-align: center;
+      color: #758075;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="formulario">
+    <div class="logo">🦉</div>
+    <h1>Crear cuenta</h1>
+    <p class="sub">¡Tu aventura para aprender otomí comienza aquí!</p>
+
+    <form id="formRegistro">
+      <label for="nombre">Nombre completo</label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        minlength="2"
+        maxlength="30"
+        autocomplete="name"
+        placeholder="Solo letras y espacios"
+        pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*"
+        title="Usa únicamente letras, espacios, apóstrofos o guiones."
+        required>
+
+      <label for="email">Correo electrónico</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        maxlength="100"
+        autocomplete="email"
+        required>
+
+      <label for="pass">Contraseña</label>
+      <div class="password">
+        <input id="pass" type="password" minlength="8" maxlength="64" required>
+        <button class="ver" type="button" onclick="ver('pass',this)">Mostrar</button>
+      </div>
+
+      <label for="confirmar">Confirmar contraseña</label>
+      <div class="password">
+        <input id="confirmar" type="password" maxlength="64" required>
+        <button class="ver" type="button" onclick="ver('confirmar',this)">Mostrar</button>
+      </div>
+
+      <label for="fecha_nac">Fecha de nacimiento</label>
+      <input id="fecha_nac" name="fecha_nac" type="date" max="2015-12-31" required>
+
+      <label for="pais">País</label>
+      <select id="pais" name="pais" required>
+        <option value="">Selecciona tu país</option>
+        <option>Argentina</option>
+        <option>Bolivia</option>
+        <option>Brasil</option>
+        <option>Canadá</option>
+        <option>Chile</option>
+        <option>Colombia</option>
+        <option>Costa Rica</option>
+        <option>Cuba</option>
+        <option>Ecuador</option>
+        <option>El Salvador</option>
+        <option>España</option>
+        <option>Estados Unidos</option>
+        <option>Francia</option>
+        <option>Guatemala</option>
+        <option>Honduras</option>
+        <option>Italia</option>
+        <option>México</option>
+        <option>Nicaragua</option>
+        <option>Panamá</option>
+        <option>Paraguay</option>
+        <option>Perú</option>
+        <option>Portugal</option>
+        <option>Reino Unido</option>
+        <option>República Dominicana</option>
+        <option>Uruguay</option>
+        <option>Venezuela</option>
+      </select>
+
+      <label for="nivel">Nivel de aprendizaje</label>
+      <select id="nivel" name="nivel" required>
+        <option value="1">1 - Principiante</option>
+        <option value="2">2 - Básico</option>
+        <option value="3">3 - Intermedio</option>
+        <option value="4">4 - Avanzado</option>
+        <option value="5">5 - Experto</option>
+      </select>
+
+      <button class="registrar" id="btn" type="submit">🚀 Crear mi cuenta</button>
+    </form>
+
+    <div id="mensaje" role="status"></div>
+    <a href="login.html" class="regresar" id="regresar">← Regresar al inicio de sesión</a>
+
+    <p class="small">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('formRegistro');
+    const msg = document.getElementById('mensaje');
+    const fecha = document.getElementById('fecha_nac');
+
+    function ver(id, b) {
+      const e = document.getElementById(id);
+      e.type = e.type === 'password' ? 'text' : 'password';
+      b.textContent = e.type === 'password' ? 'Mostrar' : 'Ocultar';
+    }
+
+    fecha.max = '2015-12-31';
+
+    document.getElementById('nombre').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ '’-]/g, '');
+    });
+
+    document.getElementById('regresar').addEventListener('click', e => {
+      if (!formHasData()) return;
+      if (!confirm('¿Seguro que quieres salir del registro sin terminarlo? Se perderán los datos que escribiste.')) {
+        e.preventDefault();
+      }
+    });
+
+    function formHasData() {
+      return [...form.querySelectorAll('input')].some(x => x.value.trim() !== '')
+        || document.getElementById('pais').value !== '';
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const p = document.getElementById('pass').value;
+      const c = document.getElementById('confirmar').value;
+
+      if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/.test(nombre)) {
+        alert('El nombre solo puede contener letras y espacios.');
+        return;
+      }
+
+      if (fecha.value > '2015-12-31') {
+        alert('La fecha de nacimiento debe ser del 31 de diciembre de 2015 o anterior.');
+        return;
+      }
+
+      if (p !== c) {
+        alert('Las contraseñas no coinciden.');
+        return;
+      }
+
+      if (
+        !/[A-Z]/.test(p) ||
+        !/[a-z]/.test(p) ||
+        !/[0-9]/.test(p) ||
+        !/[^A-Za-z0-9]/.test(p) ||
+        p.length < 8
+      ) {
+        alert('La contraseña debe tener 8 caracteres, mayúscula, minúscula, número y símbolo.');
+        return;
+      }
+
+      const datos = {
+        nombre,
+        email: document.getElementById('email').value.trim(),
+        contraseña: p,
+        fecha_nac: fecha.value,
+        pais: document.getElementById('pais').value,
+        nivel: document.getElementById('nivel').value
+      };
+
+      const btn = document.getElementById('btn');
+      btn.disabled = true;
+      btn.textContent = 'Creando cuenta...';
+
+      try {
+        const r = await fetch('registro.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+        const d = await r.json();
+
+        msg.textContent = d.mensaje || 'No se pudo completar el registro.';
+        msg.className = d.estado ? 'exito' : 'error';
+
+        if (r.ok && d.estado) {
+          alert('¡Cuenta creada! Ahora inicia sesión.');
+          location.href = 'login.html';
+        }
+      } catch (err) {
+        msg.textContent = 'No se pudo conectar con el servidor. Revisa XAMPP.';
+        msg.className = 'error';
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Crear mi cuenta';
+      }
+    });
+  </script>
+</body>
+
+</html>

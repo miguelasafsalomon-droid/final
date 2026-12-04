@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vocales Hñähñu | Otolingo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f9f3;
+      color: #344238;
+      font-family: Arial, sans-serif;
+    }
+
+    .top {
+      background: #fff;
+      border-bottom: 1px solid #e5ecdf;
+      padding: 17px max(18px, calc((100% - 1050px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 900;
+      color: #48a800;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1050px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      font-weight: bold;
+      color: #79a45f;
+    }
+
+    .intro h1 {
+      color: #398b22;
+      font-size: 34px;
+      margin: 10px;
+    }
+
+    .intro p {
+      color: #667363;
+      line-height: 1.65;
+      max-width: 780px;
+      margin: 10px auto;
+    }
+
+    .note {
+      background: #fff8e6;
+      border: 1px solid #f1dfae;
+      border-radius: 13px;
+      padding: 14px 17px;
+      color: #705c2c;
+      line-height: 1.55;
+      margin: 22px 0;
+    }
+
+    .section-title {
+      color: #3b8425;
+      margin: 28px 0 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+    }
+
+    .tile {
+      background: #fff;
+      border: 2px solid #e2ebdc;
+      border-bottom: 5px solid #d9e5d2;
+      border-radius: 16px;
+      padding: 17px 12px;
+      text-align: center;
+      min-height: 130px;
+    }
+
+    .tile strong {
+      display: block;
+      font-size: 38px;
+      color: #51a52d;
+      margin-bottom: 7px;
+    }
+
+    .tile span {
+      font-size: 14px;
+      font-weight: bold;
+      color: #53624f;
+    }
+
+    .tile small {
+      display: block;
+      color: #778273;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .panel {
+      background: #fff;
+      border: 2px solid #e3ebdf;
+      border-radius: 20px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      color: #3c8427;
+    }
+
+    .quiz-word {
+      font-size: 30px;
+      font-weight: bold;
+      text-align: center;
+      color: #3d8b23;
+      margin: 18px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 10px;
+    }
+
+    .choices button,
+    .action {
+      border: 2px solid #dfe9d9;
+      border-radius: 12px;
+      background: #fbfdf9;
+      padding: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #42533e;
+    }
+
+    .choices button.selected {
+      border-color: #58cc02;
+      background: #efffe8;
+    }
+
+    .action {
+      background: #58cc02;
+      color: #fff;
+      border: 0;
+      margin-top: 16px;
+      padding: 13px 22px;
+      font-size: 16px;
+    }
+
+    .feedback {
+      min-height: 26px;
+      margin-top: 13px;
+      font-weight: bold;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 25px;
+    }
+
+    .links a {
+      color: #4b922d;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .intro h1 {
+        font-size: 28px;
+      }
+
+      .panel {
+        padding: 17px;
+      }
+
+      .tile strong {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">🦉 OTOLINGO</a>
+    <a class="brand" href="consonantes.html">Consonantes →</a>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">UNIDAD 2 · ESCRITURA HÑÄÑHŨ</div>
+      <h1>Las vocales del Hñähñu</h1>
+      <p>
+        En la escritura del Hñähñu se usan más grafías vocálicas que las cinco
+        del español. Observa sus formas y algunos ejemplos documentados.
+      </p>
+    </section>
+
+    <div class="note">
+      <b>Sobre la variante:</b> Lerma pertenece al otomí del centro. Esta
+      lección toma como base la Norma de escritura Hñähñu del INALI, que reúne
+      variantes de varios estados. Los ejemplos léxicos se presentan como
+      material de aprendizaje documentado; conviene validarlos con hablantes de
+      la comunidad de Lerma antes de tratarlos como vocabulario exclusivo de esa
+      localidad.
+    </div>
+
+    <h2 class="section-title">Grafías vocálicas</h2>
+
+    <section class="grid">
+      <article class="tile">
+        <strong>A</strong>
+        <span>Grafía a</span>
+        <small>ani — agachar</small>
+      </article>
+      <article class="tile">
+        <strong>Ä</strong>
+        <span>Grafía ä</span>
+        <small>käja — tuna</small>
+      </article>
+      <article class="tile">
+        <strong>A̱</strong>
+        <span>Grafía a̱</span>
+        <small>grafía vocálica de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>E</strong>
+        <span>Grafía e</span>
+        <small>eni — medir</small>
+      </article>
+      <article class="tile">
+        <strong>Ë</strong>
+        <span>Grafía ë</span>
+        <small>vocal de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>E̱</strong>
+        <span>Grafía e̱</span>
+        <small>grafía vocálica de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>I</strong>
+        <span>Grafía i</span>
+        <small>ini — jugar</small>
+      </article>
+      <article class="tile">
+        <strong>Ï</strong>
+        <span>Grafía ï</span>
+        <small>vocal de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>O</strong>
+        <span>Grafía o</span>
+        <small>do — ojo / piedra</small>
+      </article>
+      <article class="tile">
+        <strong>Ö</strong>
+        <span>Grafía ö</span>
+        <small>xömpite — profesor</small>
+      </article>
+      <article class="tile">
+        <strong>O̱</strong>
+        <span>Grafía o̱</span>
+        <small>grafía vocálica de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>U</strong>
+        <span>Grafía u</span>
+        <small>umi — tizar</small>
+      </article>
+      <article class="tile">
+        <strong>Ü</strong>
+        <span>Grafía ü</span>
+        <small>vocal de la norma</small>
+      </article>
+      <article class="tile">
+        <strong>U̱</strong>
+        <span>Grafía u̱</span>
+        <small>grafía vocálica de la norma</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Practica lo aprendido</h2>
+      <p>Relaciona el significado en español con la palabra Hñähñu.</p>
+      <div class="quiz-word" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <button class="action" id="check">Comprobar</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+    <nav class="links">
+      <a href="index.html">← Inicio</a>
+      <a href="consonantes.html">Continuar a consonantes →</a>
+      <a href="juegos.html">Zona de juegos</a>
+    </nav>
+  </main>
+
+  <script>
+    const questions = [
+      ["¿Qué palabra significa “jugar”?", ["ani", "ini", "do"], "ini"],
+      ["¿Qué palabra significa “tuna”?", ["käja", "eni", "umi"], "käja"],
+      ["¿Qué palabra significa “ojo / piedra”?", ["xömpite", "do", "ani"], "do"],
+      ["¿Qué palabra significa “profesor”?", ["xömpite", "käja", "ini"], "xömpite"]
+    ];
+
+    let i = 0;
+    let selected = '';
+    let locked = false;
+    let xp = 0;
+
+    const $ = id => document.getElementById(id);
+
+    function draw() {
+      locked = false;
+      selected = '';
+      $('feedback').textContent = '';
+
+      if (i >= questions.length) {
+        $('question').textContent = '¡Terminaste la práctica!';
+        $('choices').innerHTML = '';
+        $('check').style.display = 'none';
+        $('feedback').textContent = 'Puntos obtenidos: ' + xp + ' XP';
+        return;
+      }
+
+      const q = questions[i];
+      $('question').textContent =
+        '¿Cuál es la palabra Hñähñu para: ' +
+        q[0].replace('¿Qué palabra significa “', '').replace('”?', '') +
+        '?';
+      $('choices').innerHTML = '';
+
+      q[1].forEach(w => {
+        const b = document.createElement('button');
+        b.textContent = w;
+        b.onclick = () => {
+          if (locked) return;
+          selected = w;
+          document
+            .querySelectorAll('.choices button')
+            .forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        };
+        $('choices').append(b);
+      });
+    }
+
+    $('check').onclick = () => {
+      if (locked || !selected) return;
+      locked = true;
+
+      const q = questions[i];
+      if (selected === q[2]) {
+        xp += 10;
+        $('feedback').textContent = '¡Correcto! +10 XP';
+        $('feedback').style.color = '#31852b';
+      } else {
+        $('feedback').textContent = 'La respuesta correcta es ' + q[2] + '.';
+        $('feedback').style.color = '#b52b37';
+      }
+
+      setTimeout(() => {
+        i++;
+        draw();
+      }, 900);
+    };
+
+    draw();
+  </script>
+</body>
+
+</html>
